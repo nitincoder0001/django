@@ -1,0 +1,15 @@
+{% extends "accounts/base.html" %}
+{% block title %}Dashboard | Nova{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <div class="eyebrow"><span class="pulse"></span> PRIVATE ACCOUNT AREA</div>
+  <h1>Hello, <span>{{ user.first_name|default:user.username }}</span> 👋</h1>
+  <p class="lead">You're signed in. This page is protected by Django authentication.</p>
+  <div class="dash-grid">
+    <article class="dash-card profile-card"><div class="dash-icon">◎</div><small>YOUR PROFILE</small><h2>{{ user.username }}</h2><p>{{ user.email|default:"No email added" }}</p><span class="status"><i></i> Authenticated</span></article>
+    <article class="dash-card"><div class="dash-icon">◇</div><small>ACCOUNT SECURITY</small><h2>Protected</h2><p>Django sessions and CSRF middleware are enabled.</p></article>
+    <article class="dash-card"><div class="dash-icon">▦</div><small>ACCOUNT CREATED</small><h2>{{ user.date_joined|date:"M d, Y" }}</h2><p>Your Nova journey started here.</p></article>
+  </div>
+  <form method="post" action="{% url 'logout' %}" class="logout-form">{% csrf_token %}<button class="btn secondary" type="submit">Sign out securely</button></form>
+</section>
+{% endblock %}
